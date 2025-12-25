@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Léo Ribeiro | Comunicação Estratégica & Audiovisual</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- GOOGLE FONTS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+
+        /* --- CSS VARIABLES (THEME) --- */
+        :root {
+            --azul-jn: #003366;
+            --azul-eletrico: #007CF0;
+            --azul-hover: #0056b3;
+            --cor-fundo: #0A0A0A;
+            --cor-fundo-card: #111111;
+            --branco-puro: #FFFFFF;
+            --cinza-texto: #CDD6F4;
+            --borda-suave: #2A333D;
+        }
+
+        /* --- GLOBAL RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--branco-puro);
+            background-color: var(--cor-fundo);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 2rem;
+        }
+
+        /* --- ANIMATIONS & UTILITIES --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animated-gradient-text {
+            background: linear-gradient(90deg, var(--branco-puro), var(--cinza-texto), var(--branco-puro));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-flow 4s linear infinite;
+        }
+
+        @keyframes gradient-flow {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes animated-border-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- LOGO --- */
+        .logo svg {
+            width: 50px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover svg {
+            transform: scale(1.05);
+        }
+
+        .logo .shape {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* --- NAVIGATION --- */
+        #main-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--borda-suave);
+        }
+
+        #main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        #main-nav ul li a {
+            color: var(--cinza-texto);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            padding: 0.5rem;
+        }
+
+        #main-nav ul li a:hover {
+            color: var(--branco-puro);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            padding-top: 180px;
+            padding-bottom: 120px;
+            min-height: 95vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .hero-aurora {
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle at center, rgba(0, 51, 102, 0.3), transparent 40%);
+            animation: pulse-aurora 8s infinite alternate;
+            z-index: 1;
+            transition: transform 0.2s ease-out;
+        }
+
+
+        @keyframes pulse-aurora {
+            from {
+                transform: scale(0.9) rotate(0deg);
+                opacity: 0.7;
+            }
+
+            to {
+                transform: scale(1.1) rotate(15deg);
+                opacity: 1;
+            }
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            max-width: 850px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--cinza-texto);
+            max-width: 650px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-wrapper {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn, .btn-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .btn-label {
+            cursor: default;
+        }
+        
+        .btn::before, .btn-label::before {
+            content: "";
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(90deg, var(--azul-jn), var(--borda-suave), var(--azul-jn));
+            background-size: 400% 400%;
+            z-index: -1;
+            border-radius: 10px;
+            animation: animated-border-flow 8s linear infinite;
+        }
+
+        .btn-primary {
+            background-color: var(--azul-eletrico);
+            color: var(--branco-puro);
+        }
+        
+        .btn-primary::before {
+             display: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--azul-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 124, 240, 0.25);
+        }
+
+        .btn-secondary {
+            background-color: var(--cor-fundo-card);
+            color: var(--branco-puro);
+            border-color: transparent;
+        }
+
+        .btn-secondary:hover:not(.btn-label) {
+            background-color: var(--borda-suave);
+            transform: translateY(-3px);
+        }
+        
+        /* --- GENERAL SECTIONS --- */
+        .section {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--borda-suave);
+        }
+
+        .section:last-of-type {
+            border: none;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .tag {
+            display: inline-block;
+            background-color: rgba(0, 124, 240, 0.1);
+            color: var(--azul-eletrico);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(0, 124, 240, 0.2);
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            max-width: 600px;
+            margin: auto;
+            color: var(--cinza-texto);
+        }
+
+        /* --- SERVICES SECTION --- */
+        #services .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--cor-fundo-card);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--borda-suave);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            left: var(--mouse-x, 50%);
+            top: var(--mouse-y, 50%);
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle closest-side, rgba(0, 124, 240, 0.2), transparent);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease;
+            z-index: 1;
+        }
+
+        .service-card:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .service-card .icon,
+        .service-card h3,
+        .service-card p {
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-card .icon {
+            font-size: 2.5rem;
+            color: var(--azul-eletrico);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--cinza-texto);
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        #portfolio .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            background: var(--cor-fundo-card);
+            border-radius: 12px;
+            border: 1px solid var(--borda-suave);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .portfolio-card-content {
+            padding: 2.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .portfolio-card-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-card-content p {
+            color: var(--cinza-texto);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        /* --- CONTACT (CTA) SECTION --- */
+        #contact-section {
+            padding: 0;
+        }
+
+        #contact {
+            background: var(--cor-fundo-card);
+            text-align: center;
+            border: 1px solid var(--borda-suave);
+            border-radius: 12px;
+            padding: 6rem 2rem;
+        }
+
+        #contact h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        #contact p {
+            color: var(--cinza-texto);
+            max-width: 600px;
+            margin: 1rem auto 2rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--cinza-texto);
+        }
+
+        footer .socials a {
+            color: var(--cinza-texto);
+            font-size: 1.5rem;
+            margin: 0 0.75rem;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            background-color: var(--cor-fundo-card);
+        }
+
+        footer .socials a::before {
+             content: "";
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(90deg, var(--azul-jn), var(--borda-suave), var(--azul-jn));
+            background-size: 400% 400%;
+            z-index: -1;
+            border-radius: 50%;
+            animation: animated-border-flow 8s linear infinite;
+        }
+
+
+        footer .socials a:hover {
+            color: var(--azul-eletrico);
+            background-color: var(--borda-suave);
+        }
+
+        footer p {
+            margin-top: 1.5rem;
+        }
+
+        /* --- FLOATING BUTTONS --- */
+        .floating-btn {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            background-color: var(--cor-fundo-card);
+            color: var(--cinza-texto);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .floating-btn::before {
+            content: "";
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(90deg, var(--azul-jn), var(--borda-suave), var(--azul-jn));
+            background-size: 400% 400%;
+            z-index: -1;
+            border-radius: 50%;
+            animation: animated-border-flow 8s linear infinite;
+        }
+
+
+        .floating-btn:hover {
+            background-color: var(--azul-eletrico);
+            color: var(--branco-puro);
+            transform: scale(1.1);
+        }
+        
+        .music-btn {
+            bottom: 20px;
+            right: 20px;
+        }
+        
+        .back-to-top-btn {
+            bottom: 80px;
+            right: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .back-to-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        /* --- HAMBURGER MENU --- */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1002;
+        }
+        .hamburger-line {
+            width: 28px;
+            height: 3px;
+            background-color: var(--branco-puro);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: 100%;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: left 0.4s ease-in-out;
+            z-index: 1001;
+        }
+
+        .mobile-nav.active {
+            left: 0;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .mobile-nav ul li a {
+            color: var(--cinza-texto);
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav ul li a:hover {
+            color: var(--azul-eletrico);
+        }
+
+        @media(max-width: 768px) {
+            html { font-size: 14px; }
+            .container { padding: 0 1.5rem; }
+            #main-nav .desktop-nav { display: none; }
+            .hamburger { display: block; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Music Player -->
+    <audio id="background-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/02/07/audio_c3495272a6.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Navigation -->
+    <nav id="main-nav">
+        <div class="container">
+            <a href="#" class="logo" aria-label="Léo Ribeiro Logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="25%" stop-color="var(--azul-eletrico)" />
+                            <stop offset="55%" stop-color="var(--branco-puro)" />
+                        </linearGradient>
+                    </defs>
+                    <path class="shape" d="M 30 80 V 20 H 60 C 80 20 80 45 60 45 L 75 80 M 30 80 H 75"
+                        stroke="url(#logoGradient)" />
+                </svg>
+            </a>
+            <ul class="desktop-nav">
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+            <button id="menu-btn" class="hamburger" aria-label="Abrir menu" aria-expanded="false">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </button>
+        </div>
+    </nav>
+    
+    <div id="mobile-menu" class="mobile-nav">
+        <ul>
+            <li><a href="#services">Serviços</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#contact">Contato</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-aurora"></div>
+        <div class="container reveal">
+            <h1 class="animated-gradient-text">Comunicação que Gera Impacto.</h1>
+            <p><strong>Jornalista em formação e produtor audiovisual</strong> especializado em transformar mensagens em
+                <strong>narrativas poderosas</strong>, com a <strong>credibilidade e a sofisticação</strong> que sua
+                marca precisa para se destacar.</p>
+            <div class="btn-wrapper">
+                <a href="#portfolio" class="btn btn-primary"><i class="fas fa-briefcase"></i> Conheça meu Trabalho</a>
+                <a href="#contact" class="btn btn-secondary"><i class="fas fa-comments"></i> Vamos Conversar</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Services Section -->
+        <section id="services" class="section">
+            <div class="container">
+                <header class="section-header reveal">
+                    <span class="tag">SOLUÇÕES</span>
+                    <h2>Comunicação Estratégica de Ponta a Ponta</h2>
+                    <p>Potencialize sua mensagem com serviços desenhados para <strong>impactar, engajar e
+                            alcançar</strong> seus objetivos com <strong>excelência</strong>.</p>
+                </header>
+                <div class="services-grid">
+                    <div class="service-card reveal">
+                        <span class="icon"><i class="fas fa-video"></i></span>
+                        <h3>Produção Audiovisual Premium</h3>
+                        <p>Do <strong>roteiro à edição final</strong>, crio conteúdo em vídeo que <strong>captura a
+                                atenção</strong> e transmite sua mensagem com clareza. Ideal para <strong>redes
+                                sociais, eventos e vídeos institucionais</strong>.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <span class="icon"><i class="fas fa-feather-alt"></i></span>
+                        <h3>Jornalismo & Criação de Conteúdo</h3>
+                        <p><strong>Cobertura jornalística</strong> e <strong>conteúdo estratégico</strong>. Ofereço
+                            apuração, redação de matérias e entrevistas que <strong>fortalecem sua autoridade</strong> e
+                            posicionamento no mercado.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <span class="icon"><i class="fas fa-microphone-alt"></i></span>
+                        <h3>Palestras, Mediação e Eventos</h3>
+                        <p>Atuo como <strong>palestrante, mediador e mestre de cerimônias</strong>, garantindo
+                            <strong>eventos dinâmicos</strong> com uma comunicação profissional que <strong>cativa e
+                                engaja a audiência</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="section">
+            <div class="container">
+                <header class="section-header reveal">
+                    <span class="tag">PORTFÓLIO</span>
+                    <h2>Trabalhos que Contam Histórias</h2>
+                    <p>Explore alguns projetos que demonstram meu compromisso com a qualidade, criatividade e o impacto
+                        na comunicação.</p>
+                </header>
+                <div class="portfolio-grid">
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-card-content">
+                            <h3>Entrevista Maria Cecília & Rodolfo</h3>
+                            <p>Cobertura do São João de Entre Rios, conduzindo a pauta e registrando o evento para redes sociais.</p>
+                            <span class="btn-label btn-secondary"><i class="fab fa-instagram"></i> Registro no Instagram</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-card-content">
+                            <h3>Entrevista com Amado Batista</h3>
+                            <p>Bastidores e a expectativa do público para o show do artista durante sua passagem por Entre Rios.</p>
+                            <span class="btn-label btn-secondary"><i class="fab fa-instagram"></i> Registro no Instagram</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-card-content">
+                            <h3>Entrevista com Tarcísio do Acordeon</h3>
+                            <p>Destaque para a importância cultural do São João na cidade durante entrevista com o artista.</p>
+                            <span class="btn-label btn-secondary"><i class="fab fa-instagram"></i> Registro no Instagram</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-card-content">
+                            <h3>Reencontro Família Raquel Ribeiro</h3>
+                            <p>Apresentação e cobertura completa do reencontro emocionante, com registro sensível do momento.</p>
+                            <span class="btn-label btn-secondary"><i class="fab fa-instagram"></i> Registro no Instagram</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-card-content">
+                            <h3>Cobertura da Greve do Sinsper</h3>
+                            <p>Matéria jornalística sobre o impacto da mobilização, com entrevistas dos participantes.</p>
+                            <span class="btn-label btn-secondary"><i class="fab fa-instagram"></i> Registro no Instagram</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-card-content">
+                            <h3>Mobilização do Sindicato APLB</h3>
+                            <p>Cobertura na Câmara de Vereadores, registrando o debate e entrevistando os envolvidos.</p>
+                            <span class="btn-label btn-secondary"><i class="fab fa-instagram"></i> Registro no Instagram</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-card-content">
+                            <h3>Matéria sobre Maria Sofia</h3>
+                            <p>Reportagem para mobilizar a comunidade, destacando desafios de saúde e a campanha de ajuda.</p>
+                            <span class="btn-label btn-secondary"><i class="fab fa-instagram"></i> Registro no Instagram</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-card-content">
+                            <h3>Realidade do Jardim Imperial</h3>
+                            <p>Matéria sobre o bairro, entrevistando moradores e abordando questões sociais locais.</p>
+                            <span class="btn-label btn-secondary"><i class="fab fa-instagram"></i> Registro no Instagram</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-card-content">
+                            <h3>Ação de Entretenimento</h3>
+                            <p>Cobertura de ação social com Dado Almeida, registrando a entrega de brindes e a interação com o público.</p>
+                            <span class="btn-label btn-secondary"><i class="fab fa-instagram"></i> Registro no Instagram</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-section" class="section">
+            <div class="container">
+                <div id="contact" class="reveal">
+                    <h2>Vamos Levar Sua Mensagem ao Próximo Nível?</h2>
+                    <p>Se você busca um profissional de comunicação <strong>versátil, criativo e comprometido</strong>,
+                        sua busca termina aqui. Estou pronto para colaborar no seu <strong>próximo projeto</strong>.
+                        Clique no botão abaixo para iniciarmos uma conversa.</p>
+                    <a href="https://wa.me/5575999950485?text=Ol%C3%A1%2C%20L%C3%A9o!%20Encontrei%20seu%20portf%C3%B3lio%20online%20e%20tenho%20interesse%20em%20seus%20servi%C3%A7os.%20Podemos%20conversar%20sobre%20um%20projeto%3F"
+                        class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Entrar em Contato via
+                        WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://www.instagram.com/leoribeiroofical__/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>Léo Ribeiro Comunicação © 2025 | Construindo <strong>narrativas de impacto</strong>.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <button id="music-toggle" class="floating-btn music-btn" aria-label="Tocar música de fundo">
+        <i class="fas fa-volume-mute"></i>
+    </button>
+    <a href="#" id="back-to-top" class="floating-btn back-to-top-btn" aria-label="Voltar ao topo">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const revealOnScroll = () => {
+                const reveals = document.querySelectorAll(".reveal");
+                for (let i = 0; i < reveals.length; i++) {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = reveals[i].getBoundingClientRect().top;
+                    const elementVisible = 50;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            };
+            window.addEventListener("scroll", revealOnScroll);
+            setTimeout(revealOnScroll, 100);
+
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            const musicToggle = document.getElementById('music-toggle');
+            const backgroundMusic = document.getElementById('background-music');
+            const musicIcon = musicToggle.querySelector('i');
+            backgroundMusic.volume = 0.3;
+
+            musicToggle.addEventListener('click', () => {
+                if (backgroundMusic.paused) {
+                    backgroundMusic.play().catch(error => console.log(error));
+                    musicIcon.classList.remove('fa-volume-mute');
+                    musicIcon.classList.add('fa-volume-up');
+                } else {
+                    backgroundMusic.pause();
+                    musicIcon.classList.remove('fa-volume-up');
+                    musicIcon.classList.add('fa-volume-mute');
+                }
+            });
+            
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+
+            menuBtn.addEventListener('click', () => {
+                const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+                menuBtn.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+            });
+
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                });
+            });
+
+            const backToTopBtn = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
